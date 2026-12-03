@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menú Digital | Polideportivo Navales Juan Domingo Perón - Predio SITTAN</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Notificación Toast -->
+  <div id="toast" class="toast">✓ Agregado al pedido</div>
+
+  <!-- Encabezado -->
+  <header class="header">
+    <div class="container header-content">
+      <div class="badge-top">BUFFET & PARRILLA • PREDIO S.I.T.T.A.N.</div>
+      <h1>POLIDEPORTIVO NAVALES</h1>
+      <p class="subtitle">JUAN DOMINGO PERÓN</p>
+
+      <div class="header-pills">
+        <span class="pill">🚚 Envíos sin cargo</span>
+        <button class="pill pill-alias" onclick="copiarAlias()">
+          📋 Alias: <strong>PREDIO.SITTAN</strong>
+        </button>
+      </div>
+
+      <div class="header-links">
+        <a href="#colonia" class="link-btn">☀️ Colonia de Verano 2027</a>
+        <a href="#alquileres" class="link-btn">🏟️ Alquiler de Espacios</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Barra de búsqueda y filtros -->
+  <div class="sticky-nav">
+    <div class="container">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input 
+          type="text" 
+          id="searchInput" 
+          placeholder="Buscar plato, milanesa, empanada, bebida..." 
+          oninput="filtrarMenu()"
+        />
+        <button id="clearSearch" class="clear-btn hidden" onclick="limpiarBusqueda()">✕</button>
+      </div>
+
+      <div class="categories-scroll" id="categoryTabs">
+        <button class="tab active" data-cat="all" onclick="seleccionarCategoria('all', this)">🎛️ Toda la Carta</button>
+        <button class="tab" data-cat="especiales" onclick="seleccionarCategoria('especiales', this)">⭐ Platos Especiales</button>
+        <button class="tab" data-cat="pastas" onclick="seleccionarCategoria('pastas', this)">🍝 Pastas</button>
+        <button class="tab" data-cat="parrilla" onclick="seleccionarCategoria('parrilla', this)">🔥 Parrilla al Plato</button>
+        <button class="tab" data-cat="milanesas" onclick="seleccionarCategoria('milanesas', this)">🍽️ Milanesas</button>
+        <button class="tab" data-cat="sandwiches" onclick="seleccionarCategoria('sandwiches', this)">🍔 Sándwiches y Hamburguesas</button>
+        <button class="tab" data-cat="variedad" onclick="seleccionarCategoria('variedad', this)">🥟 Variedad</button>
+        <button class="tab" data-cat="bebidas" onclick="seleccionarCategoria('bebidas', this)">🥤 Bebidas</button>
+        <button class="tab" data-cat="alquileres" onclick="seleccionarCategoria('alquileres', this)">🏟️ Alquileres</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenido Principal -->
+  <main class="container main-content">
+
+    <!-- Sección Colonia -->
+    <section id="colonia" class="promo-section" data-section="colonia">
+      <div class="promo-banner">
+        <div class="promo-tags">
+          <span class="tag-yellow">☀️ ¡INSCRIPCIONES ABIERTAS!</span>
+          <span class="tag-outline">Exclusivo para hijos e hijas de afiliados</span>
+        </div>
+        <h2>SITTAN — COLONIA DE VERANO 2027</h2>
+        <p class="promo-lead">¡Un verano lleno de juegos, amigos y diversión!</p>
+
+        <div class="benefits-row">
+          <span>💳 Descuento de recibo <strong>EN 2 CUOTAS</strong></span>
+          <span>⚽ Actividades recreativas</span>
+          <span>🏊 Guardavidas y profesores</span>
+        </div>
+
+        <div class="cards-grid three-cols">
+          <div class="colonia-card featured">
+            <span class="badge-featured">MÁS COMPLETA • Por mes</span>
+            <h3>JORNADA COMPLETA</h3>
+            <div class="price">$210.000</div>
+            <p>Incluye vianda (entrada, almuerzo, bebida y postre), actividades recreativas, guardavidas y profesores.</p>
+            <button class="btn-outline" onclick="consultarWhatsApp('Hola! Quiero consultar por Colonia de Verano 2027 - Jornada Completa ($210.000)')">
+              Consultar esta opción
+            </button>
+          </div>
+
+          <div class="colonia-card">
+            <span class="badge-muted">SIN VIANDA • Por mes</span>
+            <h3>JORNADA</h3>
+            <div class="price">$75.000</div>
+            <p>Modalidad mensual sin vianda. Incluye actividades recreativas, guardavidas y profesores.</p>
+            <button class="btn-outline" onclick="consultarWhatsApp('Hola! Quiero consultar por Colonia de Verano 2027 - Jornada sin vianda ($75.000)')">
+              Consultar esta opción
+            </button>
+          </div>
+
+          <div class="colonia-card">
+            <span class="badge-muted">SIN VIANDA • Por mes</span>
+            <h3>MEDIA JORNADA</h3>
+            <div class="price">$50.000</div>
+            <p>Modalidad media jornada mensual sin vianda. Con profesores, guardavidas y juegos.</p>
+            <button class="btn-outline" onclick="consultarWhatsApp('Hola! Quiero consultar por Colonia de Verano 2027 - Media Jornada ($50.000)')">
+              Consultar esta opción
+            </button>
+          </div>
+        </div>
+
+        <div class="colonia-footer">
+          <div>
+            <span>📅 <strong>Días:</strong> Martes a Domingo</span> • 
+            <span>🚀 <strong>Inicio:</strong> 5 Dic / 5 Ene 2027</span> • 
+            <span>⏰ <strong>Horario:</strong> 08 a 16 hs</span>
+          </div>
+          <button class="btn-whatsapp" onclick="consultarWhatsApp('Hola! Quisiera información para inscribirme en la Colonia de Verano 2027.')">
+            Consultar / Inscribirse por WhatsApp
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Alquileres -->
+    <section id="alquileres" class="menu-section" data-section="alquileres">
+      <div class="rental-box">
+        <div class="section-label">POLIDEPORTIVO NAVALES • PREDIO S.I.T.T.A.N.</div>
+        <h2>ALQUILAMOS SALÓN DE EVENTOS, QUINCHO, CANCHA Y PARRILLA</h2>
+        <p>Festejá cumpleaños, reuniones familiares, eventos sociales o armá tu partido con amigos en nuestras instalaciones de <strong>Av. España 2500, CABA</strong>.</p>
+        
+        <div class="rental-grid">
+          <button class="rental-item" onclick="consultarWhatsApp('Hola! Quisiera consultar disponibilidad y presupuesto para el Salón de Eventos.')">
+            <span>🎉 Salón de Eventos</span>
+            <small>Consultar →</small>
+          </button>
+          <button class="rental-item" onclick="consultarWhatsApp('Hola! Quisiera consultar disponibilidad y presupuesto para el Quincho.')">
+            <span>🏡 Quincho</span>
+            <small>Consultar →</small>
+          </button>
+          <button class="rental-item" onclick="consultarWhatsApp('Hola! Quisiera consultar disponibilidad y turnos para la Cancha.')">
+            <span>⚽ Cancha</span>
+            <small>Consultar →</small>
+          </button>
+          <button class="rental-item" onclick="consultarWhatsApp('Hola! Quisiera consultar disponibilidad para el sector Parrilla.')">
+            <span>🔥 Parrilla</span>
+            <small>Consultar →</small>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contenedor dinámico de platos -->
+    <div id="menuContainer"></div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <h3>POLIDEPORTIVO NAVALES JUAN DOMINGO PERÓN</h3>
+      <p>Predio S.I.T.T.A.N. — Comida casera de club</p>
+      <div class="footer-info">
+        <span>💳 Transferencias / Mercado Pago • Alias: <strong>PREDIO.SITTAN</strong></span>
+        <span>📍 Av. España 2500, CABA (Envíos sin cargo)</span>
+        <span>📱 WhatsApp: 11 2401-7027</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Barra flotante inferior del carrito -->
+  <div class="cart-bar" onclick="abrirCarrito()">
+    <div class="container cart-bar-inner">
+      <div class="cart-bar-left">
+        <span class="cart-count" id="cartCount">0</span>
+        <div>
+          <strong>VER MI PEDIDO</strong>
+          <small>Revisar y enviar por WhatsApp</small>
+        </div>
+      </div>
+      <div class="cart-bar-right">
+        <span>Total estimado</span>
+        <strong id="cartTotalBar">$0</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal para elegir opciones (ej. Solo / Con fritas o guarnición) -->
+  <div id="optionModal" class="modal hidden">
+    <div class="modal-backdrop" onclick="cerrarModalOpciones()"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Seleccionar opción</h3>
+        <button class="close-btn" onclick="cerrarModalOpciones()">✕</button>
+      </div>
+      <p id="modalSubtitle" class="modal-subtitle"></p>
+      <div id="modalOptionsList" class="modal-options"></div>
+    </div>
+  </div>
+
+  <!-- Modal del Carrito / Pedido -->
+  <div id="cartModal" class="modal hidden">
+    <div class="modal-backdrop" onclick="cerrarCarrito()"></div>
+    <div class="modal-card cart-modal-card">
+      <div class="modal-header">
+        <h3>🛒 Tu Pedido</h3>
+        <button class="close-btn" onclick="cerrarCarrito()">✕</button>
+      </div>
+
+      <div id="cartItemsContainer" class="cart-items"></div>
+
+      <div class="cart-notes">
+        <label for="orderNotes">Notas o dirección de envío (opcional):</label>
+        <input type="text" id="orderNotes" placeholder="Ej: Sin cebolla, entregar en cancha 2 / dirección..." />
+      </div>
+
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Total estimado:</span>
+          <strong id="cartTotalModal">$0</strong>
+        </div>
+        <p class="alias-reminder">Alias para transferir: <strong>PREDIO.SITTAN</strong></p>
+        <div class="cart-actions">
+          <button class="btn-secondary" onclick="vaciarCarrito()">Vaciar</button>
+          <button class="btn-whatsapp full" onclick="enviarPedidoWhatsApp()">
+            Enviar pedido por WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
